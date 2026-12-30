@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Brand palette (warm wood placeholder — update once the logo/colours are final) */
+@theme {
+  --color-cream: #faf6f0;
+  --color-sand: #efe6da;
+  --color-line: #e2d6c6;
+  --color-wood: #8b5a2b;
+  --color-wood-dark: #5c3a1a;
+  --color-accent: #c08a4b;
+  --color-ink: #2a211b;
+  --color-muted: #5c4f46;
+  --color-whatsapp: #25d366;
+}
+
+/* "inline" so the next/font variables (set on <body>) resolve where they're used */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: #efe3d1;
+  color: var(--color-ink);
+}
+
+/* Public site: light-oak plank wall (pre-rendered JPG = cheap to paint while scrolling),
+   washed with cream so text stays crisp */
+.site-bg {
+  background-color: #efe3d1;
+  background-image:
+    linear-gradient(rgba(250, 245, 237, 0.58), rgba(250, 245, 237, 0.58)),
+    url("/images/oak-planks.jpg");
+  background-size: auto, 1200px 800px;
+}
+
+/* Frosted panels over the wood. No live backdrop blur — it made scrolling heavy. */
+@utility glass {
+  @apply bg-[#fffaf3]/85 shadow-[0_10px_40px_-16px_rgba(60,35,15,0.35)] ring-1 ring-white/80;
+}
+
+/* Dark walnut surface (no slats) for contrast blocks */
+@utility wood-walnut {
+  background-color: #4a2f17;
+  background-image:
+    linear-gradient(rgba(30, 15, 4, 0.3), rgba(30, 15, 4, 0.42)),
+    url("/images/walnut-grain.jpg");
+  background-size: auto, 260px 720px;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wood disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-wood text-white hover:bg-wood-dark;
+}
+@utility btn-outline {
+  @apply btn border border-wood text-wood hover:bg-wood hover:text-white;
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:brightness-95;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+}
+@utility h-section {
+  @apply font-serif text-3xl text-ink sm:text-4xl;
+}
+@utility field {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-wood focus:ring-2 focus:ring-wood/20;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-ink;
+}
+
+/* ---------- Animations ---------- */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(1.08); }
+  66% { transform: translate(30px, -20px) scale(0.95); }
+}
+.blob { animation: blob 18s ease-in-out infinite; will-change: transform; }
+.blob-2 { animation-duration: 24s; animation-direction: reverse; }
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
+
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .scroll-dot, .marquee-track { animation: none; }
+}
+
+/* Soft-fade the edges of the 3D canvas so it blends into the page */
+.fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---------- Footer: realistic walnut slat panelling ---------- */
+/* Layers (top → bottom): groove shadows between slats · per-slat tone variation · rounded-edge shading · real grain texture */
+.panel-walnut {
+  background-color: #4a2f17;
+  background-image:
+    /* thin dark groove every 24px, with a soft shadow just before it */
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 19px,
+      rgba(0, 0, 0, 0.28) 22.5px, rgba(12, 6, 2, 0.95) 23px, rgba(12, 6, 2, 0.95) 24px),
+    /* light catching the left edge of each slat */
+    repeating-linear-gradient(90deg,
+      rgba(255, 214, 170, 0.10) 0, rgba(255, 214, 170, 0) 4px, transparent 24px),
+    /* slats differ slightly in tone, like real timber */
+    repeating-linear-gradient(90deg,
+      rgba(255, 200, 150, 0.06) 0 24px, transparent 24px 48px,
+      rgba(0, 0, 0, 0.10) 48px 72px, rgba(255, 200, 150, 0.03) 72px 96px,
+      transparent 96px 120px, rgba(0, 0, 0, 0.05) 120px 144px,
+      rgba(255, 200, 150, 0.08) 144px 168px),
+    url("/images/walnut-grain.jpg");
+  background-size: auto, auto, auto, 260px 720px;
+}
+@keyframes fadein {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* "Book a free site visit" tile */
+@keyframes shine {
+  0%, 55% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(400%) skewX(-20deg); }
+}
+.shine { animation: shine 3.6s ease-in-out infinite; }
+@keyframes word-cycle {
+  0%, 26% { transform: translateY(0); }
+  33%, 59% { transform: translateY(-25%); }
+  66%, 92% { transform: translateY(-50%); }
+  100% { transform: translateY(-75%); }
+}
+.word-cycle { animation: word-cycle 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .shine, .word-cycle { animation: none; }
+}

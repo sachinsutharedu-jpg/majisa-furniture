@@ -1,0 +1,42 @@
+{
+    "name":  "majisa-furniture",
+    "version":  "0.1.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev",
+                    "build":  "next build",
+                    "start":  "next start",
+                    "lint":  "eslint",
+                    "backup":  "node --env-file=.env.local scripts/backup.mjs",
+                    "restore":  "node --env-file=.env.local scripts/restore.mjs",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "@react-three/drei":  "^10.7.9",
+                         "@react-three/fiber":  "^9.8.2",
+                         "jose":  "^5.10.0",
+                         "lenis":  "^1.3.32",
+                         "lucide-react":  "^1.96.0",
+                         "mongodb":  "^6.22.0",
+                         "motion":  "^12.43.0",
+                         "next":  "15.5.31",
+                         "react":  "19.1.0",
+                         "react-dom":  "19.1.0",
+                         "resend":  "^6.51.2",
+                         "server-only":  "^0.0.1",
+                         "three":  "^0.170.0",
+                         "zod":  "^4.6.7"
+                     },
+    "devDependencies":  {
+                            "@eslint/eslintrc":  "^3",
+                            "@tailwindcss/postcss":  "^4",
+                            "@types/node":  "^20",
+                            "@types/react":  "^19",
+                            "@types/react-dom":  "^19",
+                            "@types/three":  "^0.170.0",
+                            "eslint":  "^9",
+                            "eslint-config-next":  "15.5.31",
+                            "tailwindcss":  "^4",
+                            "typescript":  "^5"
+                        }
+}
